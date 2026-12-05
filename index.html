@@ -167,6 +167,20 @@
   .tier-sidebar .sidebar-label{ border-bottom:0; background:linear-gradient(90deg,var(--olive),transparent) bottom/100% 2px no-repeat; }
   .tier-sidebar select.btn{ border-radius:999px; padding:8px 30px 8px 16px; background-color:rgba(255,255,255,.8); }
   .tier-sidebar select.btn{ width:100%; }
+
+  /* ---- Overview fits the window on desktop: no page scroll on tab 1 ---- */
+  @media (min-width: 901px){
+    body.fit-t1{ height:100vh; overflow:hidden; }
+    body.fit-t1 #app{ height:calc(100vh - var(--hdr-h,190px)); overflow:hidden; box-sizing:border-box; padding-bottom:10px; }
+    body.fit-t1 #t1, body.fit-t1 #t1 .tier-layout{ height:100%; }
+    body.fit-t1 #t1 .tier-main{ display:flex; flex-direction:column; min-height:0; height:100%; box-sizing:border-box; }
+    body.fit-t1 #t1 .kpi-grid{ flex:0 0 auto; margin-bottom:8px; }
+    body.fit-t1 #t1 .chart-grid{ flex:1 1 0; min-height:0; grid-template-rows:minmax(0,1fr); margin-bottom:10px; }
+    body.fit-t1 #t1 .chart-grid > .card{ display:flex; flex-direction:column; min-height:0; min-width:0; }
+    body.fit-t1 #t1 .chart-grid .chart-h{ flex:1 1 0; min-height:120px; height:auto; margin-bottom:0; }
+    body.fit-t1 #t1 .summary-card{ flex:0 1 auto; min-height:0; display:flex; flex-direction:column; }
+    body.fit-t1 #t1 .summary-card .tbl-scroll{ flex:0 1 auto; min-height:0; overflow:auto; }
+  }
   @media (max-width: 900px){
     .tier-layout{ flex-direction:column; }
     .tier-sidebar{ width:100%; flex:1 1 auto; border-radius:0; border-right:0; }
@@ -313,7 +327,7 @@
           </div>
         </div>
 
-        <div class="card card-pad">
+        <div class="card card-pad summary-card">
           <div class="card-title">Yearly summary table</div>
           <div class="card-cap">Sales value per product line, per year</div>
           <div class="tbl-scroll"><table id="p1-table"></table></div>
@@ -1845,9 +1859,20 @@ document.querySelectorAll('.qnav .btn[data-tier]').forEach(btn=>{
     document.querySelectorAll('.tier').forEach(t=>t.classList.remove('active'));
     btn.classList.add('active');
     document.getElementById(btn.dataset.tier).classList.add('active');
+    syncFitMode();
     CHART_REGISTRY.forEach(fn=>fn());
   });
 });
+
+/* Overview (tab 1) is sized to the window on desktop so the page does not scroll */
+function syncFitMode(){
+  const hdr = document.querySelector('.sticky-top');
+  if(hdr) document.documentElement.style.setProperty('--hdr-h', hdr.offsetHeight+'px');
+  const t1Active = document.getElementById('t1').classList.contains('active');
+  document.body.classList.toggle('fit-t1', t1Active && window.innerWidth > 900);
+}
+syncFitMode();
+window.addEventListener('resize', ()=>{ syncFitMode(); CHART_REGISTRY.forEach(fn=>fn()); });
 
 /* ---------------- load pipeline ---------------- */
 let initialized = false;
