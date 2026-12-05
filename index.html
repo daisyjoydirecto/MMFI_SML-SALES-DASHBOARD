@@ -200,6 +200,23 @@
     body.fit-t2 #p2-detail-content .tbl-scroll{ flex:1 1 auto; min-height:0; }
     body.fit-t2 #p2-detail-content table{ height:100%; }
   }
+  /* Tabs 3 and 4 use the same fit: charts fill the window, lists and tables scroll inside their own cards */
+  @media (min-width: 901px) and (min-height: 820px){
+    body.fit-t34{ height:100vh; overflow:hidden; }
+    body.fit-t34 #app:not([style*="none"]){ display:flex !important; flex-direction:column; height:calc(100vh - var(--hdr-h,190px)); overflow:hidden; box-sizing:border-box; padding-bottom:0; }
+    body.fit-t34 #app > .foot{ margin-top:0; padding:6px 0 8px; flex:0 0 auto; }
+    body.fit-t34 #app > .tier.active{ flex:1 1 0; min-height:0; display:flex; flex-direction:column; }
+    body.fit-t34 #app > .tier.active > .tier-layout{ flex:1 1 0; min-height:0; height:auto; }
+    body.fit-t34 #app > .tier.active .tier-main{ display:flex; flex-direction:column; min-height:0; box-sizing:border-box; }
+    body.fit-t34 #app > .tier.active .tier-main > .kpi-grid{ flex:0 0 auto; margin-bottom:8px; }
+    body.fit-t34 #app > .tier.active .tier-main > .chart-grid{ flex:1 1 0; min-height:180px; grid-template-rows:minmax(0,1fr); margin-bottom:8px; }
+    body.fit-t34 #app > .tier.active .tier-main > .chart-grid > .card{ display:flex; flex-direction:column; min-height:0; min-width:0; }
+    body.fit-t34 #app > .tier.active .chart-grid .chart-h{ flex:1 1 0; min-height:120px; height:auto; margin-bottom:0; }
+    body.fit-t34 #app > .tier.active .tier-main > :not(.kpi-grid):not(.chart-grid){ flex:0 1 auto; min-height:0; display:flex; flex-direction:column; }
+    body.fit-t34 #app > .tier.active .tier-main > #p3-groups,
+    body.fit-t34 #app > .tier.active .tier-main > #p4-detail{ overflow:auto; }
+    body.fit-t34 #app > .tier.active .tbl-scroll{ flex:0 1 auto; min-height:170px; overflow:auto; }
+  }
   @media (max-width: 900px){
     .tier-layout{ flex-direction:column; }
     .tier-sidebar{ width:100%; flex:1 1 auto; border-radius:0; border-right:0; }
@@ -1891,9 +1908,17 @@ function syncFitMode(){
   document.body.classList.toggle('fit-t1', t1Active && window.innerWidth > 900);
   const t2Active = document.getElementById('t2').classList.contains('active');
   document.body.classList.toggle('fit-t2', t2Active && window.innerWidth > 900 && window.innerHeight >= 820);
+  const t34Active = ['t3','t4'].some(id => document.getElementById(id).classList.contains('active'));
+  document.body.classList.toggle('fit-t34', t34Active && window.innerWidth > 900 && window.innerHeight >= 820);
 }
 syncFitMode();
 window.addEventListener('resize', ()=>{ syncFitMode(); CHART_REGISTRY.forEach(fn=>fn()); });
+/* Optional ?tab=t1…t5 opens a tab directly (used by the layout tester) */
+(function(){
+  const want = new URLSearchParams(location.search).get('tab');
+  const btn = want && document.querySelector(`.qnav .btn[data-tier="${want}"]`);
+  if(btn) btn.click();
+})();
 
 /* ---------------- load pipeline ---------------- */
 let initialized = false;
