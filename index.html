@@ -99,6 +99,11 @@
   .chart-grid.even{ grid-template-columns:1fr 1fr; }
   @media (max-width: 900px){
     .chart-grid, .chart-grid.even{ grid-template-columns:1fr; }
+    .wrap{ padding:12px 16px 40px; }
+    .tier-sidebar .sidebar-sticky{ padding:16px 16px 18px; }
+    .tier-main{ padding-top:12px; }
+    .card-head{ flex-wrap:wrap; gap:10px; }
+    .seg-toggle{ max-width:100%; }
   }
 
   /* ---- tables ---- */
@@ -173,6 +178,9 @@
     body.fit-t1{ height:100vh; overflow:hidden; }
     body.fit-t1 #app{ height:calc(100vh - var(--hdr-h,190px)); overflow:hidden; box-sizing:border-box; padding-bottom:10px; }
     body.fit-t1 #t1, body.fit-t1 #t1 .tier-layout{ height:100%; }
+    body.fit-t1 #app:not([style*="none"]){ display:flex !important; flex-direction:column; }
+    body.fit-t1 #app > .tier.active{ height:auto; flex:1 1 0; min-height:0; display:flex; flex-direction:column; }
+    body.fit-t1 #app > .foot{ margin-top:0; padding:6px 0 8px; flex:0 0 auto; }
     body.fit-t1 #t1 .tier-main{ display:flex; flex-direction:column; min-height:0; height:100%; box-sizing:border-box; }
     body.fit-t1 #t1 .kpi-grid{ flex:0 0 auto; margin-bottom:8px; }
     body.fit-t1 #t1 .chart-grid{ flex:1 1 0; min-height:0; grid-template-rows:minmax(0,1fr); margin-bottom:10px; }
@@ -200,6 +208,10 @@
     body.fit-t2 #p2-detail-content .tbl-scroll{ flex:1 1 auto; min-height:0; }
     body.fit-t2 #p2-detail-content table{ height:100%; }
   }
+  /* Sidebar starts at the top in fit mode (the sticky offset was pushing it down) */
+  @media (min-width: 901px) and (min-height: 600px){
+    body.fit-t1 .tier-sidebar .sidebar-sticky, body.fit-t2 .tier-sidebar .sidebar-sticky, body.fit-t34 .tier-sidebar .sidebar-sticky{ position:relative; top:auto; max-height:calc(100vh - var(--hdr-h,190px) - 24px); overflow-y:auto; }
+  }
   /* Tabs 3 and 4 use the same fit: charts fill the window, lists and tables scroll inside their own cards */
   @media (min-width: 901px) and (min-height: 600px){
     body.fit-t34{ height:100vh; overflow:hidden; }
@@ -209,13 +221,21 @@
     body.fit-t34 #app > .tier.active > .tier-layout{ flex:1 1 0; min-height:0; height:auto; }
     body.fit-t34 #app > .tier.active .tier-main{ display:flex; flex-direction:column; min-height:0; box-sizing:border-box; }
     body.fit-t34 #app > .tier.active .tier-main > .kpi-grid{ flex:0 0 auto; margin-bottom:8px; }
-    body.fit-t34 #app > .tier.active .tier-main > .chart-grid{ flex:1 1 0; min-height:180px; grid-template-rows:minmax(0,1fr); margin-bottom:8px; }
+    body.fit-t34 #app > .tier.active .tier-main > .chart-grid{ flex:3 1 0; min-height:180px; grid-template-rows:minmax(0,1fr); margin-bottom:8px; }
     body.fit-t34 #app > .tier.active .tier-main > .chart-grid > .card{ display:flex; flex-direction:column; min-height:0; min-width:0; }
     body.fit-t34 #app > .tier.active .chart-grid .chart-h{ flex:1 1 0; min-height:120px; height:auto; margin-bottom:0; }
-    body.fit-t34 #app > .tier.active .tier-main > :not(.kpi-grid):not(.chart-grid){ flex:0 1 auto; min-height:0; display:flex; flex-direction:column; }
+    body.fit-t34 #app > .tier.active .tier-main > :not(.kpi-grid):not(.chart-grid){ flex:1 1 0; min-height:0; display:flex; flex-direction:column; }
     body.fit-t34 #app > .tier.active .tier-main > #p3-groups,
     body.fit-t34 #app > .tier.active .tier-main > #p4-detail{ overflow:auto; }
-    body.fit-t34 #app > .tier.active .tbl-scroll{ flex:0 1 auto; min-height:170px; overflow:auto; }
+    body.fit-t34 #app > .tier.active .tbl-scroll{ flex:1 1 auto; min-height:120px; overflow:auto; }
+    /* empty placeholders must not take up space */
+    body.fit-t34 #app > .tier.active .tier-main > :empty{ display:none; }
+    body.fit-t34 #app > .tier.active .tier-main > #p4-detail{ flex:0 1 auto; }
+    /* compact KPI row so the charts get the height */
+    body.fit-t34 .kpi{ padding:6px 10px; }
+    body.fit-t34 .kpi .lbl{ margin-bottom:2px; }
+    body.fit-t34 .kpi .val{ font-size:16px; }
+    body.fit-t34 .kpi .delta{ margin-top:0; }
   }
   @media (max-width: 900px){
     .tier-layout{ flex-direction:column; }
