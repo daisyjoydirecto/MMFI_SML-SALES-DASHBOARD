@@ -174,9 +174,8 @@
   .tier-sidebar select.btn{ width:100%; }
 
   /* ---- Overview fits the window on desktop: no page scroll on tab 1 ---- */
-  @media (min-width: 901px) and (pointer: fine){
-    body.fit-t1{ height:100vh; overflow:hidden; }
-    body.fit-t1 #app{ height:calc(100vh - var(--hdr-h,190px)); overflow:hidden; box-sizing:border-box; padding-bottom:10px; }
+  @media (min-width: 901px) {
+    body.fit-t1 #app{ min-height:calc(100vh - var(--hdr-h,190px)); box-sizing:border-box; padding-bottom:10px; }
     body.fit-t1 #t1, body.fit-t1 #t1 .tier-layout{ height:100%; }
     body.fit-t1 #app:not([style*="none"]){ display:flex !important; flex-direction:column; }
     body.fit-t1 #app > .tier.active{ height:auto; flex:1 1 0; min-height:0; display:flex; flex-direction:column; }
@@ -187,12 +186,11 @@
     body.fit-t1 #t1 .chart-grid > .card{ display:flex; flex-direction:column; min-height:0; min-width:0; }
     body.fit-t1 #t1 .chart-grid .chart-h{ flex:1 1 0; min-height:120px; height:auto; margin-bottom:0; }
     body.fit-t1 #t1 .summary-card{ flex:0 1 auto; min-height:0; display:flex; flex-direction:column; }
-    body.fit-t1 #t1 .summary-card .tbl-scroll{ flex:0 1 auto; min-height:0; overflow:auto; }
+    body.fit-t1 #t1 .summary-card .tbl-scroll{ flex:0 1 auto; min-height:0; max-height:50vh; overflow:auto; }
   }
   /* Main Products (tab 2) fills the window on large desktops: charts grow to the footer, no dead space */
-  @media (min-width: 901px) and (min-height: 600px) and (pointer: fine){
-    body.fit-t2{ height:100vh; overflow:hidden; }
-    body.fit-t2 #app:not([style*="none"]){ display:flex !important; flex-direction:column; height:calc(100vh - var(--hdr-h,190px)); overflow:hidden; box-sizing:border-box; padding-bottom:0; }
+  @media (min-width: 901px) and (min-height: 600px) {
+    body.fit-t2 #app:not([style*="none"]){ display:flex !important; flex-direction:column; min-height:calc(100vh - var(--hdr-h,190px)); box-sizing:border-box; padding-bottom:0; }
     body.fit-t2 #app > .foot{ margin-top:0; padding:6px 0 8px; flex:0 0 auto; }
     body.fit-t2 #app > .tier.active{ flex:1 1 0; min-height:0; display:flex; flex-direction:column; }
     body.fit-t2 #t2 .tier-layout{ flex:1 1 0; min-height:0; height:auto; }
@@ -205,17 +203,16 @@
     body.fit-t2 #t2 .card:has(#p2-detail-content){ align-self:stretch; }
     body.fit-t2 #p2-detail-content{ flex:1 1 auto; min-height:0; display:flex; flex-direction:column; }
     body.fit-t2 #p2-detail-content > *{ flex:1 1 auto; min-height:0; display:flex; flex-direction:column; }
-    body.fit-t2 #p2-detail-content .tbl-scroll{ flex:1 1 auto; min-height:0; }
+    body.fit-t2 #p2-detail-content .tbl-scroll{ flex:1 1 auto; min-height:0; max-height:50vh; }
     body.fit-t2 #p2-detail-content table{ height:100%; }
   }
   /* Sidebar starts at the top in fit mode (the sticky offset was pushing it down) */
-  @media (min-width: 901px) and (min-height: 600px) and (pointer: fine){
+  @media (min-width: 901px) and (min-height: 600px) {
     body.fit-t1 .tier-sidebar .sidebar-sticky, body.fit-t2 .tier-sidebar .sidebar-sticky, body.fit-t34 .tier-sidebar .sidebar-sticky{ position:relative; top:auto; max-height:calc(100vh - var(--hdr-h,190px) - 24px); overflow-y:auto; }
   }
   /* Tabs 3 and 4 use the same fit: charts fill the window, lists and tables scroll inside their own cards */
-  @media (min-width: 901px) and (min-height: 600px) and (pointer: fine){
-    body.fit-t34{ height:100vh; overflow:hidden; }
-    body.fit-t34 #app:not([style*="none"]){ display:flex !important; flex-direction:column; height:calc(100vh - var(--hdr-h,190px)); overflow:hidden; box-sizing:border-box; padding-bottom:0; }
+  @media (min-width: 901px) and (min-height: 600px) {
+    body.fit-t34 #app:not([style*="none"]){ display:flex !important; flex-direction:column; min-height:calc(100vh - var(--hdr-h,190px)); box-sizing:border-box; padding-bottom:0; }
     body.fit-t34 #app > .foot{ margin-top:0; padding:6px 0 8px; flex:0 0 auto; }
     body.fit-t34 #app > .tier.active{ flex:1 1 0; min-height:0; display:flex; flex-direction:column; }
     body.fit-t34 #app > .tier.active > .tier-layout{ flex:1 1 0; min-height:0; height:auto; }
@@ -227,7 +224,7 @@
     body.fit-t34 #app > .tier.active .tier-main > :not(.kpi-grid):not(.chart-grid){ flex:1 1 0; min-height:0; display:flex; flex-direction:column; }
     body.fit-t34 #app > .tier.active .tier-main > #p3-groups,
     body.fit-t34 #app > .tier.active .tier-main > #p4-detail{ overflow:auto; }
-    body.fit-t34 #app > .tier.active .tbl-scroll{ flex:1 1 auto; min-height:120px; overflow:auto; }
+    body.fit-t34 #app > .tier.active .tbl-scroll{ flex:1 1 auto; min-height:120px; max-height:50vh; overflow:auto; }
     /* empty placeholders must not take up space */
     body.fit-t34 #app > .tier.active .tier-main > :empty{ display:none; }
     body.fit-t34 #app > .tier.active .tier-main > #p4-detail{ flex:0 1 auto; }
@@ -1925,11 +1922,11 @@ function syncFitMode(){
   const hdr = document.querySelector('.sticky-top');
   if(hdr) document.documentElement.style.setProperty('--hdr-h', hdr.offsetHeight+'px');
   const t1Active = document.getElementById('t1').classList.contains('active');
-  document.body.classList.toggle('fit-t1', t1Active && window.innerWidth > 900 && matchMedia('(pointer: fine)').matches);
+  document.body.classList.toggle('fit-t1', t1Active && window.innerWidth > 900);
   const t2Active = document.getElementById('t2').classList.contains('active');
-  document.body.classList.toggle('fit-t2', t2Active && window.innerWidth > 900 && window.innerHeight >= 600 && matchMedia('(pointer: fine)').matches);
+  document.body.classList.toggle('fit-t2', t2Active && window.innerWidth > 900 && window.innerHeight >= 600);
   const t34Active = ['t3','t4'].some(id => document.getElementById(id).classList.contains('active'));
-  document.body.classList.toggle('fit-t34', t34Active && window.innerWidth > 900 && window.innerHeight >= 600 && matchMedia('(pointer: fine)').matches);
+  document.body.classList.toggle('fit-t34', t34Active && window.innerWidth > 900 && window.innerHeight >= 600);
 }
 syncFitMode();
 window.addEventListener('resize', ()=>{ syncFitMode(); CHART_REGISTRY.forEach(fn=>fn()); });
